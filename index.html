@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fuad Nadhif — Portfolio (Premium Black)</title>
+<style>
+  :root{--bg:#000;--text:#eaeaea;--muted:#9aa0a6;--line:#141414;--neon:#00e5ff;--edge:rgba(0,229,255,.18)}
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,system-ui,Arial,sans-serif}
+  a{color:var(--neon);text-decoration:none} a:hover{opacity:.9}
+
+  .hero{text-align:center;padding:70px 20px 40px;border-bottom:1px solid var(--line)}
+  .title{font-size:34px;letter-spacing:.06em;margin:12px 0 6px}
+  .subtitle{color:#b8dfff;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:14px}
+
+  main{max-width:1060px;margin:0 auto;padding:24px}
+
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+    border:1px solid var(--edge);border-radius:16px;padding:28px;margin:18px 0;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.45);
+    position:relative;overflow:hidden;
+  }
+  .subtle-aurora::before{
+    content:"";position:absolute;inset:-30%;
+    background:radial-gradient(50% 50% at 15% 15%, rgba(0,229,255,0.07), transparent 60%),
+               radial-gradient(45% 45% at 85% 25%, rgba(128,0,255,0.07), transparent 60%);
+    filter:blur(30px);animation:ambient 16s ease-in-out infinite alternate;pointer-events:none;
+  }
+  @keyframes ambient{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(2%,-2%,0)}}
+
+  h2{font-size:22px;margin:0 0 12px;color:#cfefff}
+  h3{margin:10px 0 8px;color:#bdeaff}
+
+  .grid{display:grid;gap:16px}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:900px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.grid.two{grid-template-columns:1fr}}
+
+  .skillbox ul,.bullets{margin:8px 0 0 18px}
+  .skillbox li,.bullets li{margin:6px 0;color:#e0f7ff}
+
+  .photo-frame-rect,.project-card .imgwrap,.cert-card .imgwrap{
+    border:1px solid rgba(0,229,255,.35);background:#0a0a0a;border-radius:12px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.5);
+  }
+  .photo-frame-rect{width:200px;height:200px;margin:0 auto 14px;cursor:pointer}
+  .photo-frame-rect img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .project-card,.cert-card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--edge);border-radius:14px;padding:10px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .project-card:hover,.cert-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(0,229,255,.35);
+    box-shadow:0 0 0 1px rgba(0,229,255,.2), 0 10px 24px rgba(0,0,0,.6);
+  }
+  .project-card .imgwrap,.cert-card .imgwrap{width:100%;height:150px;margin-bottom:10px}
+  .project-card img,.cert-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .project-card p,.cert-card p{font-size:13px;color:#b9eaff;margin:6px 4px 8px}
+
+  .timeline{list-style:none;padding:0;margin:6px 0}
+  .timeline li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+  .timeline li:last-child{border-bottom:none}
+
+  .contact{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .contact li{color:#dbefff}
+
+  .neon{color:#9ff8ff;text-shadow:0 0 10px rgba(0,229,255,.35)}
+
+  .fade-up{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .fade-up.visible{opacity:1;transform:none}
+
+  /* Toolbar */
+  .toolbar{
+    position:fixed;left:16px;bottom:16px;display:flex;gap:10px;z-index:9999;
+    background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 10px;border:1px solid var(--edge);border-radius:12px;
+  }
+  .toolbar button{color:#9ff8ff;background:rgba(255,255,255,0.06);border:1px solid var(--edge);
+    padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+  .toolbar button:hover{box-shadow:0 0 0 1px rgba(0,229,255,.25)}
+
+  /* PRINT */
+  @media print {
+    .toolbar { display: none !important; }
+    .subtle-aurora::before { display: none !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background:#000 !important; color:#fff !important; }
+    .card { background:#0b0b0b !important; border-color:rgba(0,229,255,.25) !important; }
+    a { color:#9ff8ff !important; text-decoration:none; }
+    @page { size: A4; margin: 12mm; }
+    section { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="photo-frame-rect" onclick="document.getElementById('profileInput').click()">
+      <img id="profilePhoto" alt="Upload profile photo"/>
+      <input id="profileInput" type="file" accept="image/*" hidden
+             onchange="previewImage(event,'profilePhoto','profilePhotoLS')"/>
+    </div>
+    <h1 class="title">FUAD NADHIF DHIAULHAQ</h1>
+    <p class="subtitle">Software Engineer • AI Innovator • Future AI Business Analyst</p>
+    <p class="meta">Jakarta, Indonesia • <a href="mailto:fnadhifd@gmail.com">fnadhifd@gmail.com</a> • +62 811-9889-799</p>
+  </header>
+
+  <main>
+    <section class="card subtle-aurora fade-up">
+      <h2>About Me</h2>
+      <p>Hello! I’m <b>Fuad Nadhif Dhiaulhaq</b>, 18, based in Jakarta, Indonesia. Fluent in Bahasa Indonesia and proficient in English.</p>
+      <p>I’m pursuing my BSc in Software Engineering at the University of Roehampton (via Lithan Academy), after completing my Higher Diploma. Passionate about <span class="neon">AI innovation</span>.</p>
+      <p>Career goal: <b class="neon">AI Business Analyst</b> creating data-driven, human-centered AI solutions.</p>
+    </section>
+
+    <section class="card subtle-aurora fade-up">
+      <h2>Skills</h2>
+      <div class="grid two">
+        <div class="skillbox"><h3>Technical</h3><ul>
+          <li>QA Testing & Test Case Design</li><li>Agile (Scrum, Kanban)</li>
+          <li>Web: React, TypeScript, HTML/CSS</li><li>Database: MySQL, XAMPP</li>
+          <li>Programming: Python, Google Apps Script</li><li>AI & Data: AI Project Dev, Analytics</li>
+          <li>Tools: Git/GitHub, VS Code</li></ul></div>
+        <div class="skillbox"><h3>Soft</h3><ul>
+          <li>Leadership & Collaboration</li><li>Problem Solving & Critical Thinking</li>
+          <li>Detail-Oriented & Analytical</li><li>Communication & Adaptability</li>
+          <li>Continuous Learning & Innovation</li></ul></div>
+      </div>
+    </section>
+
+    <section class="card subtle-aurora fade-up">
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li><div><b>Al-Azhar Kelapa Gading Junior High School</b><br/>Graduated 2022</div></li>
+        <li><div><b>Al-Azhar Kelapa Gading Senior High School (Accelerated)</b><br/>Graduated 2024</div></li>
+        <li><div><b>University of Roehampton (via Lithan)</b><br/>Higher Diploma in Software Engineering (2024–2025), progressing to BSc</div></li>
+      </ul>
+    </section>
+
+    <section class="card subtle-aurora fade-up">
+      <h2>Experience & Projects</h2>
+      <div class="experience">
+        <h3>Internship — Staff Junior QA Intern</h3>
+        <p>Yokke PT Mitra Transaksi Indonesia • Mar 2025 – Sep 2025</p>
+        <ul class="bullets">
+          <li>Designed & executed test cases for system reliability.</li>
+          <li>Built automation for EDC usage tracking.</li>
+          <li>Developed QA Warehouse System for EDC test devices.</li>
+          <li>Streamlined QA docs & workflows.</li>
+        </ul>
+      </div>
+
+      <h3 class="projects-title">Projects</h3>
+      <div class="grid four projects">
+        <div class="project-card" onclick="document.getElementById('proj1Input').click()">
+          <div class="imgwrap"><img id="proj1Photo" alt="Project image 1"/></div>
+          <input id="proj1Input" type="file" accept="image/*" hidden
+                 onchange="previewImage(event,'proj1Photo','proj1LS')"/>
+          <p>Capstone — Jumpstart AI Personalization</p>
+        </div>
+        <div class="project-card" onclick="document.getElementById('proj2Input').click()">
+          <div class="imgwrap"><img id="proj2Photo" alt="Project image 2"/></div>
+          <input id="proj2Input" type="file" accept="image/*" hidden
+                 onchange="previewImage(event,'proj2Photo','proj2LS')"/>
+          <p>MerryMeal Web App</p>
+        </div>
+        <div class="project-card" onclick="document.getElementById('proj3Input').click()">
+          <div class="imgwrap"><img id="proj3Photo" alt="Project image 3"/></div>
+          <input id="proj3Input" type="file" accept="image/*" hidden
+                 onchange="previewImage(event,'proj3Photo','proj3LS')"/>
+          <p>Enterprise WebApp Dev (Intern)</p>
+        </div>
+        <div class="project-card" onclick="document.getElementById('proj4Input').click()">
+          <div class="imgwrap"><img id="proj4Photo" alt="Project image 4"/></div>
+          <input id="proj4Input" type="file" accept="image/*" hidden
+                 onchange="previewImage(event,'proj4Photo','proj4LS')"/>
+          <p>GRAVI AI (Personal Startup)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card subtle-aurora fade-up">
+      <h2>Certificates</h2>
+      <div class="cert-row">
+        <div class="cert-card" onclick="document.getElementById('certInput').click()">
+          <div class="imgwrap"><img id="certPhoto" alt="Upload certificate"/></div>
+          <input id="certInput" type="file" accept="image/*" hidden
+                 onchange="previewImage(event,'certPhoto','certLS')"/>
+          <p>Internship Certificate — QA Intern at Yokke (2025)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card subtle-aurora fade-up">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><b>Email:</b> <a href="mailto:fnadhifd@gmail.com">fnadhifd@gmail.com</a></li>
+        <li><b>Phone:</b> +62 811-9889-799</li>
+        <li><b>Location:</b> Jakarta, Indonesia</li>
+        <li><b>LinkedIn:</b> <a href="#" target="_blank">Add your LinkedIn link</a></li>
+        <li><b>GitHub:</b> <a href="#" target="_blank">Add your GitHub link</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button onclick="saveSelfContained()">Simpan ke File (Embed)</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+<script>
+/* ========= IndexedDB helper ========= */
+const DB_NAME = 'portfolioDB';
+const STORE   = 'images';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror   = () => reject(req.error);
+  });
+}
+async function idbSet(key, value){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(STORE,'readwrite');
+    tx.objectStore(STORE).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror    = () => reject(tx.error);
+  });
+}
+async function idbGet(key){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(STORE,'readonly');
+    const req = tx.objectStore(STORE).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror   = () => reject(req.error);
+  });
+}
+
+/* ====== Kompres sebelum simpan (hemat ukuran) ====== */
+function fileToCompressedDataURL(file, maxW=1600, maxH=1600, quality=0.82){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        const cw = Math.round(w * ratio), ch = Math.round(h * ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, cw, ch);
+        const out = canvas.toDataURL('image/jpeg', quality); // kecil & kompatibel
+        resolve(out);
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ====== Upload handler: simpan ke IndexedDB ====== */
+async function previewImage(e, imgId, storageKey){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  try{
+    const dataURL = await fileToCompressedDataURL(file);
+    document.getElementById(imgId).src = dataURL;
+    await idbSet(storageKey, dataURL);
+  }catch(err){
+    console.error('Gagal simpan gambar:', err);
+    alert('Gagal menyimpan gambar. Coba ulang atau pakai ukuran lebih kecil.');
+  }
+}
+
+/* ====== Restore dari IndexedDB saat load ====== */
+async function loadImages(){
+  const map = {
+    profilePhotoLS:'profilePhoto',
+    proj1LS:'proj1Photo',
+    proj2LS:'proj2Photo',
+    proj3LS:'proj3Photo',
+    proj4LS:'proj4Photo',
+    certLS:'certPhoto'
+  };
+  for(const key of Object.keys(map)){
+    try{
+      const val = await idbGet(key);
+      if(val){ document.getElementById(map[key]).src = val; }
+    }catch(e){ console.warn('Load gagal:', key, e); }
+  }
+}
+
+/* ====== Animasi muncul saat scroll ====== */
+function onScrollReveal(){
+  const els = document.querySelectorAll('.fade-up');
+  const trig = window.innerHeight * 0.9;
+  els.forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < trig) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', onScrollReveal);
+window.addEventListener('load', ()=>{ loadImages(); onScrollReveal(); });
+
+/* ====== Simpan HTML ter-embed (opsional) ====== */
+function saveSelfContained(){
+  const doc = document.documentElement.cloneNode(true);
+  const doctype = "<!DOCTYPE html>";
+  const html = doctype + "\n" + "<html>" + doc.innerHTML + "</html>";
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'index-embedded.html'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ====== Download PDF (print) ====== */
+function downloadPDF(){
+  window.scrollTo(0,0);
+  setTimeout(()=>window.print(),150);
+}
+</script>
+</body>
+</html>

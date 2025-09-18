@@ -1,0 +1,102 @@
+:root{
+  --bg:#000;
+  --text:#eaeaea;
+  --muted:#9aa0a6;
+  --line:#141414;
+  --neon:#00e5ff;
+  --edge:rgba(0,229,255,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,system-ui,Arial,sans-serif}
+a{color:var(--neon);text-decoration:none}
+a:hover{opacity:.9}
+
+.hero{
+  text-align:center;
+  padding:70px 20px 40px;
+  border-bottom:1px solid var(--line);
+}
+.title{font-size:34px;letter-spacing:.06em;margin:12px 0 6px}
+.subtitle{color:#b8dfff;margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px}
+
+main{max-width:1060px;margin:0 auto;padding:24px}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  border:1px solid var(--edge);
+  border-radius:16px;
+  padding:28px;margin:18px 0;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,.45);
+  position:relative;overflow:hidden;
+}
+/* subtle ambient inside cards */
+.subtle-aurora::before{
+  content:"";position:absolute;inset:-30%;
+  background:radial-gradient(50% 50% at 15% 15%, rgba(0,229,255,0.07), transparent 60%),
+             radial-gradient(45% 45% at 85% 25%, rgba(128,0,255,0.07), transparent 60%);
+  filter:blur(30px);
+  animation:ambient 16s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes ambient{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(2%,-2%,0)}}
+
+h2{font-size:22px;margin:0 0 12px;color:#cfefff}
+h3{margin:10px 0 8px;color:#bdeaff}
+
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid.two{grid-template-columns:1fr}}
+
+.skillbox ul,.bullets{margin:8px 0 0 18px}
+.skillbox li,.bullets li{margin:6px 0;color:#e0f7ff}
+
+.photo-frame-rect,.project-card .imgwrap,.cert-card .imgwrap{
+  border:1px solid rgba(0,229,255,.35);
+  background:#0a0a0a;border-radius:12px;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.5);
+}
+.photo-frame-rect{width:200px;height:200px;margin:0 auto 14px;cursor:pointer}
+.photo-frame-rect img{width:100%;height:100%;object-fit:cover;display:block}
+
+.project-card,.cert-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--edge);border-radius:14px;padding:10px;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.project-card:hover,.cert-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,229,255,.35);
+  box-shadow:0 0 0 1px rgba(0,229,255,.2), 0 10px 24px rgba(0,0,0,.6);
+}
+.project-card .imgwrap,.cert-card .imgwrap{width:100%;height:150px;margin-bottom:10px}
+.project-card img,.cert-card img{width:100%;height:100%;object-fit:cover;display:block}
+.project-card p,.cert-card p{font-size:13px;color:#b9eaff;margin:6px 4px 8px}
+
+.timeline{list-style:none;padding:0;margin:6px 0}
+.timeline li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.timeline .dot{width:8px;height:8px;border-radius:3px;background:var(--neon);margin-top:6px;box-shadow:0 0 10px var(--neon)}
+.timeline li:last-child{border-bottom:none}
+
+.contact{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contact li{color:#dbefff}
+
+.neon{color:#9ff8ff;text-shadow:0 0 10px rgba(0,229,255,.35)}
+
+.fade-in{opacity:0;animation:fadeIn 1.0s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+/* Minimal cute robot (CSS only) */
+.robot{position:fixed;right:18px;bottom:18px;width:70px;height:90px;opacity:.6;pointer-events:none}
+.robot-head{width:56px;height:28px;border:2px solid var(--neon);border-radius:8px;margin:0 auto;background:rgba(0,0,0,.5);position:relative;box-shadow:0 0 12px rgba(0,229,255,.25)}
+.robot .eye{position:absolute;top:9px;width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon)}
+.robot .eye.left{left:14px;animation:blink 4s infinite}
+.robot .eye.right{right:14px;animation:blink 4s 0.2s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}96%{transform:scaleY(.2)}}
+.robot-body{width:60px;height:40px;border:2px solid var(--neon);border-radius:12px;margin:6px auto 0;background:rgba(0,0,0,.5);box-shadow:0 0 12px rgba(0,229,255,.22)}
+.robot-hand{width:16px;height:6px;background:var(--neon);border-radius:3px;margin:-10px auto 0;animation:wave 3s ease-in-out infinite;transform-origin:left center;box-shadow:0 0 6px rgba(0,229,255,.35)}
+@keyframes wave{0%,100%{transform:rotate(-18deg) translateX(-8px)}50%{transform:rotate(18deg) translateX(-8px)}}
